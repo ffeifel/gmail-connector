@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  gmail-connector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+    volumes:
+      # Mount tokens directory to persist authentication between restarts
+      - ./tokens:/deployments/tokens
+    env_file:
+      - .env  # Load environment variables from .env file
+    restart: unless-stopped
